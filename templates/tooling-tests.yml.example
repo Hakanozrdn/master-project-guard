@@ -1,0 +1,20 @@
+# checkout v7.0.1 SHA resmi sürüm/commit sayfasından 2026-12-01 tarihinde doğrulandı.
+# https://github.com/actions/checkout/commit/3d3c42e5aac5ba805825da76410c181273ba90b1
+# Sonra .github/workflows/tooling-tests.yml konumuna kopyalayın.
+# Bu testler yalnızca yardımcı araçların davranışını sınar; uygulama güvenlik testi değildir.
+name: Tooling tests
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stdlib-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run fixture-based unit tests
+        run: python3 -m unittest discover -s tests -v

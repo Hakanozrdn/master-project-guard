@@ -1,0 +1,24 @@
+# ETKİNLEŞTİRMEDEN ÖNCE:
+# checkout v7.0.1 SHA resmi sürüm/commit sayfasından 2026-12-01 tarihinde doğrulandı.
+# https://github.com/actions/checkout/commit/3d3c42e5aac5ba805825da76410c181273ba90b1
+# Daha sonra kullanırken güncelliğini ve runner uyumluluğunu yeniden değerlendirin.
+# 3. Bu dosyayı projenin .github/workflows/security-record-gate.yml yoluna kopyalayın.
+# 4. scripts/security_model.py ve scripts/validate_security_gate.py dosyalarını projeye alın.
+# 5. .security kayıtlarını gerçek kanıtlarla tamamlayın. Bu iş testleri çalıştırmaz.
+# Örnek uzantısı nedeniyle bu dosya kendi başına GitHub Actions'ta çalışmaz.
+name: Security record gate
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  record-completeness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate security records
+        run: python3 scripts/validate_security_gate.py --project-root . --json

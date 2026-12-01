@@ -1,0 +1,18 @@
+test_complete_synthetic_pass_fixture_and_scope_notice (test_security_tooling.SecurityToolingTests.test_complete_synthetic_pass_fixture_and_scope_notice) ... ok
+test_default_is_dry_run_without_writes (test_security_tooling.SecurityToolingTests.test_default_is_dry_run_without_writes) ... ok
+test_failed_or_blocked_record_blocks_release (test_security_tooling.SecurityToolingTests.test_failed_or_blocked_record_blocks_release) ... ok
+test_init_creates_all_ids_as_not_reviewed (test_security_tooling.SecurityToolingTests.test_init_creates_all_ids_as_not_reviewed) ... ok
+test_missing_and_duplicate_ids_are_invalid (test_security_tooling.SecurityToolingTests.test_missing_and_duplicate_ids_are_invalid) ... ok
+test_not_applicable_cannot_hide_failed_test (test_security_tooling.SecurityToolingTests.test_not_applicable_cannot_hide_failed_test) ... ok
+test_not_applicable_requires_reason_and_evidence (test_security_tooling.SecurityToolingTests.test_not_applicable_requires_reason_and_evidence) ... ok
+test_parent_traversal_and_duplicate_json_keys_are_rejected (test_security_tooling.SecurityToolingTests.test_parent_traversal_and_duplicate_json_keys_are_rejected) ... ok
+test_pass_requires_evidence_and_successful_test (test_security_tooling.SecurityToolingTests.test_pass_requires_evidence_and_successful_test) ... ok
+test_profile_does_not_auto_pass_or_mark_not_applicable (test_security_tooling.SecurityToolingTests.test_profile_does_not_auto_pass_or_mark_not_applicable) ... ok
+test_repeated_init_never_overwrites (test_security_tooling.SecurityToolingTests.test_repeated_init_never_overwrites) ... ok
+test_symlink_record_and_incomplete_marker_are_rejected (test_security_tooling.SecurityToolingTests.test_symlink_record_and_incomplete_marker_are_rejected) ... ok
+test_symlink_security_directory_and_root_are_rejected (test_security_tooling.SecurityToolingTests.test_symlink_security_directory_and_root_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.479s
+
+OK

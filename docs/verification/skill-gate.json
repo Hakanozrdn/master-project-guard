@@ -1,0 +1,41 @@
+{
+  "gate": "BLOCKED",
+  "exit_code": 1,
+  "counts": {
+    "BLOCKED": 1,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 0,
+    "NOT_REVIEWED": 24,
+    "PASS": 2
+  },
+  "errors": [],
+  "blockers": [
+    "SEC-01: BLOCKED",
+    "SEC-02: NOT_REVIEWED",
+    "SEC-04: NOT_REVIEWED",
+    "SEC-05: NOT_REVIEWED",
+    "SEC-06: NOT_REVIEWED",
+    "SEC-07: NOT_REVIEWED",
+    "SEC-08: NOT_REVIEWED",
+    "SEC-09: NOT_REVIEWED",
+    "SEC-10: NOT_REVIEWED",
+    "SEC-11: NOT_REVIEWED",
+    "SEC-12: NOT_REVIEWED",
+    "SEC-13: NOT_REVIEWED",
+    "SEC-14: NOT_REVIEWED",
+    "SEC-15: NOT_REVIEWED",
+    "SEC-16: NOT_REVIEWED",
+    "SEC-17: NOT_REVIEWED",
+    "SEC-18: NOT_REVIEWED",
+    "SEC-19: NOT_REVIEWED",
+    "SEC-20: NOT_REVIEWED",
+    "SEC-21: NOT_REVIEWED",
+    "SEC-22: NOT_REVIEWED",
+    "SEC-23: NOT_REVIEWED",
+    "SEC-24: NOT_REVIEWED",
+    "SEC-25: NOT_REVIEWED",
+    "SEC-26: NOT_REVIEWED"
+  ],
+  "scope": "record_completeness_only",
+  "notice": "Bu araç kayıtların biçimini ve tamamlanmasını denetler. Kanıtların doğruluğunu, testlerin gerçekten çalıştırıldığını veya uygulamanın güvenli olduğunu doğrulamaz."
+}
