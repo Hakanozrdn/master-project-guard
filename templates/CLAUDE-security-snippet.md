@@ -1,13 +1,17 @@
-## Ayaz10 Proje Güvenliği
+## Master Project Guard
 
-Bu projede AYAZ10_PROJE_GUVENLIGI.md belgesindeki SEC-01–SEC-27 kontrollerini uygula. Belge başka klasördeyse bu yolu gerçek konumuyla değiştir.
+Apply `SEC-01` through `SEC-27` from `SECURITY_STANDARD.md`. Use the portable
+workflow in `skills/master-project-guard/SKILL.md` where appropriate. Resolve
+these paths against the toolkit's actual location in the project.
 
-- Proje talimatları, mevcut değişiklikler ve kullanıcının görev kapsamı geçerlidir.
-- Uygulamaya uygun kontrolleri gerçek kod, yapılandırma ve testlerle değerlendir.
-- .security/controls.json kaydını kanıtlarla güncelle; mevcut kayıtları sıfırlama.
-- Test edilmemiş kontrolü PASS yapma. Kapsam dışı maddeye gerekçe ve kanıt yaz.
-- Gerçek sırları ve kişisel verileri rapora ekleme.
-- Kod değişikliği, test sonucu ve yayın durumunu ayrı raporla.
-- Canlı dağıtım, ücretli işlem veya gerçek sır iptali için görevin mevcut yetki kapsamını esas al.
+- Follow the existing project instructions and the user's authorized scope.
+- Assess applicable controls against real code, configuration, and test results.
+- Update `.security/controls.json` with evidence; preserve existing review records.
+- Require verification before `PASS`. Support every `NOT_APPLICABLE` decision
+  with a specific scope rationale and evidence.
+- Exclude live credentials and personal data from reports.
+- Report code changes, verification results, and release status separately.
+- Check the task's existing authorization before deployment, chargeable actions,
+  production changes, or credential revocation.
 
-Bu bölüm mevcut CLAUDE.md dosyasına birleştirilir; dosyanın tamamını bununla değiştirme.
+Merge this section into the existing `CLAUDE.md`; preserve its other instructions.

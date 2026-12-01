@@ -13,6 +13,6 @@ test_symlink_record_and_incomplete_marker_are_rejected (test_security_tooling.Se
 test_symlink_security_directory_and_root_are_rejected (test_security_tooling.SecurityToolingTests.test_symlink_security_directory_and_root_are_rejected) ... ok
 
 ----------------------------------------------------------------------
-Ran 13 tests in 1.479s
+Ran 13 tests in 1.271s
 
 OK

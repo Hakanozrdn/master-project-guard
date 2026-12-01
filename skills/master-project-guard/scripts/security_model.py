@@ -1,4 +1,4 @@
-"""Ayaz10 security records: format validation, not a vulnerability scanner."""
+"""Master Project Guard records: format validation, not a vulnerability scanner."""
 
 from __future__ import annotations
 

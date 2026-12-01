@@ -1,6 +1,6 @@
 {
   "id": "SEC-09",
-  "title": "Yönetim yollarında yetki denetimi",
+  "title": "Authorization checks for administrative routes",
   "status": "NOT_REVIEWED",
   "rationale": "",
   "evidence": [],

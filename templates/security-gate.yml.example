@@ -1,11 +1,13 @@
-# ETKİNLEŞTİRMEDEN ÖNCE:
-# checkout v7.0.1 SHA resmi sürüm/commit sayfasından 2026-12-01 tarihinde doğrulandı.
+# Master Project Guard: record-completeness workflow template.
+# The checkout v7.0.1 SHA was verified against its official source on 2026-12-01.
 # https://github.com/actions/checkout/commit/3d3c42e5aac5ba805825da76410c181273ba90b1
-# Daha sonra kullanırken güncelliğini ve runner uyumluluğunu yeniden değerlendirin.
-# 3. Bu dosyayı projenin .github/workflows/security-record-gate.yml yoluna kopyalayın.
-# 4. scripts/security_model.py ve scripts/validate_security_gate.py dosyalarını projeye alın.
-# 5. .security kayıtlarını gerçek kanıtlarla tamamlayın. Bu iş testleri çalıştırmaz.
-# Örnek uzantısı nedeniyle bu dosya kendi başına GitHub Actions'ta çalışmaz.
+# Reassess the pinned version and runner compatibility before adoption.
+# 1. Copy to the project's .github/workflows/security-record-gate.yml.
+# 2. Include scripts/security_model.py and scripts/validate_security_gate.py.
+# 3. Complete .security records with real evidence using SECURITY_STANDARD.md.
+# Agent workflow: skills/master-project-guard/SKILL.md.
+# This job validates records; it does not run application security tests.
+# The .example extension keeps this template inactive until explicitly adopted.
 name: Security record gate
 on:
   pull_request:

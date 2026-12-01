@@ -1,34 +1,37 @@
-# Ayaz10 Proje Güvenliği Standardı
+# Master Project Guard — Güvenlik Standardı
 
-**Sürüm:** 1.0.0  
-**Hazırlanma tarihi:** 1 Aralık 2026  
-**Kapsam:** Yeni ve mevcut web uygulamaları, API'ler, PHP/MySQL projeleri, mobil uygulama sunucuları ve statik siteler.  
-**Temel kaynak:** Kullanıcının sağladığı CLAUDE-1.mp4 videosundaki 27 güvenlik önerisi.
+**Sürüm:** 1.1.0
 
-Bu belge, projelerde uygulanacak işleri, kabul ölçütlerini ve test kanıtlarını tanımlar. Video ilkeleri açıklayan hareketli grafiklerden oluşur; gerçek bir terminal kurulumu veya kaynak kod deposu göstermez. Aşağıdaki uygulama adımları, yardımcı araçlar ve prompt'lar **Ayaz10 için hazırlanmış özgün uyarlamadır**.
+**Dokümantasyon incelemesi:** 1 Aralık 2026
+
+**Kapsam:** Yeni ve mevcut web uygulamaları, API'ler, PHP/MySQL projeleri, mobil uygulama sunucuları, statik siteler ve yerel ağ kurulumları.
+
+**Dil:** Türkçe · [English](../SECURITY_STANDARD.md)
+
+Master Project Guard, geliştirme ekipleri ve kodlama ajanları için yapılandırılmış bir uygulama güvenliği inceleme süreci sunar. 27 kontrol alanını; uygulama gereksinimleri, kabul testleri ve kanıt ölçütleriyle birleştirerek geliştirme ve yayın incelemesinde tutarlı karar verilmesini sağlar.
+
+Standart farklı teknolojilere uyarlanabilir. Gereksinimler her projenin gerçek mimarisine, kimlik modeline, dağıtım ortamına ve iş akışlarına göre uygulanır. Yardımcı komut satırı araçları inceleme kayıtlarını oluşturur, kayıt biçimini ve tamlığını denetler; uygulama incelemesi, düzeltme ve testler ayrıca yürütülen mühendislik çalışmalarıdır.
 
 ## İçindekiler
 
-1. [Kaynak ve kapsam](#1-kaynak-ve-kapsam)
+1. [Amaç ve kapsam](#1-amaç-ve-kapsam)
 2. [Her projede çalışma düzeni](#2-her-projede-çalışma-düzeni)
-3. [Videonun 27 maddelik haritası](#3-videonun-27-maddelik-haritası)
+3. [27 kontrolün kapsamı](#3-27-kontrolün-kapsamı)
 4. [Uygulama ve doğrulama ölçütleri](#4-uygulama-ve-doğrulama-ölçütleri)
 5. [Proje türüne göre uyarlama](#5-proje-türüne-göre-uyarlama)
 6. [Kayıtlar ve yayın kararı](#6-kayıtlar-ve-yayın-kararı)
 7. [Repo araçlarını kullanma](#7-repo-araçlarını-kullanma)
 8. [Ajanlara verilecek ana talimat](#8-ajanlara-verilecek-ana-talimat)
-9. [Videonun dışındaki tamamlayıcı işler](#9-videonun-dışındaki-tamamlayıcı-işler)
+9. [Tamamlayıcı inceleme alanları](#9-tamamlayıcı-inceleme-alanları)
 10. [Kaynaklar](#kaynaklar)
 
-## 1. Kaynak ve kapsam
+## 1. Amaç ve kapsam
 
-Kaynak video 51,43 saniyedir. Görüntü 576 × 1024 çözünürlükte, saniyede 30 karedir. İnceleme bütün süreyi kapsayan 0,5 saniyelik örnek karelere, hızlı geçen başlıklar için ek karelere ve ikinci bağımsız görsel kontrole dayanır. Aşağıdaki zamanlar yaklaşık sahne referanslarıdır.
+Bu standart kimlik doğrulama, yetkilendirme, veri izolasyonu, sırlar, veri aktarımı, girdi işleme, tarayıcı korumaları, dosya yükleme, ödeme, bağımlılıklar, üretim yapılandırması ve doğrulama kalitesini değerlendirmek için kullanılır. Her kontrol belirli bir proje sürümünün kodu, çalışan davranışı, testleri ve kanıtlarıyla ilişkilendirilir.
 
-**İnceleme sınırı:** Bu bir görsel içerik dökümü ve uygulama rehberidir; ses kanalı için ayrı bir transkripsiyon üretilmemiştir. Görüntüdeki numaralandırılmış 27 başlığın tamamı ve örnek animasyonlar kapsanmıştır. Ayrıntılı gözlem dökümü: [VIDEO_GOZLEM_DENETIMI.md](video-observations.md).
+27 kontrol tekrar kullanılabilir bir temel oluşturur. Uygulamadaki tüm tehditleri tüketmez; mevzuata uygunluk, sertifika veya hiçbir güvenlik açığı bulunmadığı sonucunu doğurmaz. Ek güven sınırları ve riskler ortaya çıktığında inceleme kapsamı genişletilir. [Resmi teknik kaynaklar](#kaynaklar), kontrol gereksinimlerinin teknik dayanaklarını sunar.
 
-Videonun sonunda geçen “KALKAN”, içerik sahibinin yorum/DM çağrısıdır. Reklam edilen tam kit ve tam prompt'lar videoda verilmez. Bu çalışma o kitin elde edilmiş kopyası olarak sunulmaz. Kaynak video yeniden dağıtılmak üzere repoya eklenmez.
-
-**Uygulama ilkesi:** “Dosyada kural var”, “kod düzeltildi” ve “davranış test edildi” farklı sonuçlardır. Her kontrol, çalışılan proje ve sürüm için yeniden değerlendirilir. Bu repo oluşturulduğunda mevcut uygulamalarda otomatik değişiklik yapılmış olmaz.
+**Kanıt ilkesi:** “Dosyada kural var”, “kod düzeltildi” ve “davranış test edildi” farklı sonuçlardır. Her kontrol, çalışılan proje ve sürüm için yeniden değerlendirilir. Skill'in kurulması veya reponun kopyalanması diğer uygulamalarda kendiliğinden değişiklik yapmaz.
 
 ## 2. Her projede çalışma düzeni
 
@@ -61,43 +64,43 @@ Başarısız olması gereken isteğin reddedilmesini ve geçerli kullanıcı ak�
 
 Her sonuçta ilgili dosyayı, değişikliği, test adını/komutunu, ortamı, sürümü, gözlenen sonucu ve kontrol tarihini kaydet. Erişilemeyen sunucu ayarlarını BLOCKED bırak. Sadece kontrol kaydını doldurarak güvenli olduğunu iddia etme.
 
-Bu standardın varsayılan yayın kuralı: **27 madde içinde açıklanmamış, başarısız veya doğrulanmamış kontrol varsa yayın hazır sayılmaz.** Bu, Ayaz10'un çalışma tercihidir; videoda gösterilen bir otomasyon değildir.
+Bu standardın varsayılan inceleme kuralı: **27 madde içinde incelenmemiş, başarısız veya engelli kontrol varsa yayın incelemesi tamamlanmış sayılmaz.** Otomatik uygulama için bu kuralın CI ve dağıtım bağımlılıklarına ayrıca bağlanması gerekir.
 
-## 3. Videonun 27 maddelik haritası
+## 3. 27 kontrolün kapsamı
 
-| Kimlik | Videodaki işlem | Yaklaşık zaman |
+| Kimlik | İncelenen alan | Beklenen doğrulama |
 |---|---|---|
-| SEC-01 | Sağlam kimlik doğrulama kur. | 00:04–00:05,6 |
-| SEC-02 | API anahtarlarını gizle. | 00:05,6–00:06,9 |
-| SEC-03 | Veritabanımı güvenli hale getir. | 00:07–00:08,8 |
-| SEC-04 | HTTPS'i zorunlu kıl. | 00:08,9–00:10,3 |
-| SEC-05 | Şifreleri hash'le. | 00:10,4–00:11,4 |
-| SEC-06 | Formları sunucuda doğrula. | 00:11,5–00:12,8 |
-| SEC-07 | XSS'e karşı koruma ekle. | 00:12,9–00:14,2 |
-| SEC-08 | Şüpheli hareketleri kaydet, izle. | 00:14,3–00:16,2 |
-| SEC-09 | Yönetim yollarına erişimi kısıtla. | 00:16,3–00:17,8 |
-| SEC-10 | Parametreli sorgular kullan. | 00:17,9–00:19,3 |
-| SEC-11 | Ortam değişkenlerini kontrol et. | 00:19,4–00:20,8 |
-| SEC-12 | İstek sınırı koy. | 00:20,9–00:21,9 |
-| SEC-13 | CORS erişimini kısıtla. | 00:22–00:22,9 |
-| SEC-14 | Güvenlik başlıklarını ekle. | 00:23–00:24,3 |
-| SEC-15 | Oturum çerezlerini güvene al. | 00:24,4–00:25,7 |
-| SEC-16 | CSRF koruması ekle. | 00:25,8–00:27,2 |
-| SEC-17 | Şifre sıfırlama linklerini süreli yap. | 00:27,3–00:28,8 |
-| SEC-18 | Yüklemelerde türü, boyutu sınırla. | 00:28,9–00:30,8 |
-| SEC-19 | Fiyatları ve ödemeleri doğrula. | 00:30,9–00:32,3 |
-| SEC-20 | Yayında debug modunu kapat. | 00:32,4–00:33,8 |
-| SEC-21 | Açığı olan bağımlılıkları güncelle. | 00:33,9–00:35,6 |
-| SEC-22 | Kullanılmayan paketleri kaldır. | 00:35,7–00:37,2 |
-| SEC-23 | Açıkta kalan dosyaları bul. | 00:37,3–00:38,6 |
-| SEC-24 | Git geçmişinde sızıntı ara. | 00:38,7–00:40 |
-| SEC-25 | Sızan anahtarları iptal et, değiştir. | 00:40,1–00:42,1 |
-| SEC-26 | Detaylı güvenlik incelemesi yap. | 00:42,2–00:43,8 |
-| SEC-27 | Korumaları sına, raporla. | 00:43,9–00:46,2 |
+| SEC-01 | Kimlik doğrulama | Geçersiz, süresi dolmuş ve eksik kimlik reddedilir; geçerli giriş ve çıkış çalışır. |
+| SEC-02 | Gizli API anahtarları | Sunucu sırları istemci paketinde bulunmaz; yetkisiz vekil API kullanımı reddedilir. |
+| SEC-03 | Veritabanı erişimi ve sahiplik | Ayrı kullanıcı ve tenant'lar birbirinin kayıtlarına erişemez veya onları değiştiremez. |
+| SEC-04 | HTTPS ve TLS | Hassas işlemler doğrulanan TLS kullanır; güvensiz aktarım kabul edilmez. |
+| SEC-05 | Parola saklama | Uygun parola hash'i ve doğrulaması benzersiz salt ile çalışır. |
+| SEC-06 | Sunucuda girdi doğrulama | Geçersiz türler, sınır değerleri ve yasak alanlar sunucuda reddedilir. |
+| SEC-07 | XSS | Güvenilmeyen içerik ilgili gösterim bağlamında kod olarak çalışmaz. |
+| SEC-08 | Güvenlik olay kayıtları | Olay ve gerekli uyarılar hassas değer sızdırmadan gözlemlenebilir. |
+| SEC-09 | Yönetim yetkileri | Her ayrıcalıklı işlem sunucuda doğru izni denetler. |
+| SEC-10 | SQL parametreleri | Kullanıcı girdisi veri olarak kalır; dinamik sorgu yapısı izinli seçenekler kullanır. |
+| SEC-11 | Ortam yapılandırması | Kamuya açık ayarlar ile sırlar build ve dağıtım boyunca ayrı tutulur. |
+| SEC-12 | İstek ve kaynak sınırları | Limit, yeniden açılma ve normal trafik davranışı doğrulanır. |
+| SEC-13 | CORS | İzinli tarayıcı origin'leri çalışır; izinsiz origin korumalı yanıtı okuyamaz. |
+| SEC-14 | Güvenlik başlıkları | Gerçek yanıtlar desteklenen akışları bozmadan gerekli politikaları uygular. |
+| SEC-15 | Oturum çerezleri | Çerez nitelikleri, yenileme, sona erme ve geçersizleştirme test edilir. |
+| SEC-16 | CSRF | Sahte durum değiştiren istek reddedilir; gerçek istek çalışır. |
+| SEC-17 | Parola sıfırlama | Süresi dolan, kullanılan, değiştirilmiş ve eşleşmeyen token reddedilir. |
+| SEC-18 | Dosya yükleme | Tür, içerik, boyut, depolama ve erişim sınırları olumsuz testlerle doğrulanır. |
+| SEC-19 | Ödeme ve webhook | Sunucu toplamı, ödeme eşleşmesi, imza, tazelik ve tekrar işleme test edilir. |
+| SEC-20 | Üretim hataları | Debug ayrıntıları ve hassas iç bilgiler dış yanıtlara yansımaz. |
+| SEC-21 | Açıklı bağımlılıklar | İlgili duyurular değerlendirilir; güncellemeler tarama ve regresyon testinden geçer. |
+| SEC-22 | Kullanılmayan bağımlılıklar | Kaldırılan paketlerin gereksizliği, temiz kurulum ve çalışan akışlarla doğrulanır. |
+| SEC-23 | Açığa çıkan dosyalar | Yayın paketi ve bilinen hassas yollar özel içeriği ifşa etmez. |
+| SEC-24 | Git geçmişindeki sırlar | Çalışma ağacı ve erişilebilir geçmiş belirtilen kapsamda taranır. |
+| SEC-25 | Sır iptali ve yenileme | İhlal edilmiş anahtar çalışmaz; yeni anahtar geçerli işlemleri sürdürür. |
+| SEC-26 | Bütüncül güvenlik incelemesi | Güven sınırları ve kontroller arasındaki ilişkiler kapsamlı değerlendirilir. |
+| SEC-27 | Test ve raporlama | Düzeltmelerin güncel olumsuz/normal akış kanıtı vardır; açık işler görünür kalır. |
 
 ## 4. Uygulama ve doğrulama ölçütleri
 
-Her bölümdeki uygulama ve testler videodaki kısa önerinin teknik uyarlamasıdır. Kaynak kodu ve gerçek çalışma ortamı görülmeden bir madde PASS olamaz.
+Her bölüm ilgili uygulamanın ve çalışma ortamının incelenmesini gerektirir. Sadece bir kontrol listesi, yapılandırma etiketi veya kaynak kodu yorumu bulunması, maddenin PASS olması için yeterli değildir.
 
 ### SEC-01 — Sağlam kimlik doğrulama
 
@@ -143,7 +146,7 @@ Her bölümdeki uygulama ve testler videodaki kısa önerinin teknik uyarlaması
 
 **Yapılacak:** Tüm girişlerde tür, uzunluk, aralık, zorunluluk ve iş kuralı doğrulaması uygula. JSON, form, query, route parametresi, webhook ve dosya meta verilerini dahil et. Güncellenebilecek alanları açıkça seç; rol, fiyat, bakiye veya sahipliği toplu atamayla değiştirmeye izin verme.
 
-**Doğrulama:** Videodaki negatif adet örneğinin yanında sıfır, aşırı büyük değer, yanlış tür, beklenmeyen alan ve sınır değerlerini test et. Tarayıcı doğrulaması atlanınca aynı kurallar sunucuda da uygulanmalı.
+**Doğrulama:** Negatif ve sıfır adetleri, aşırı büyük değeri, yanlış türü, beklenmeyen alanları ve sınır değerlerini test et. Tarayıcı doğrulaması atlanınca aynı kurallar sunucuda da uygulanmalı.
 
 **Kanıt:** İstek şeması, test örnekleri ve beklenen hata/başarı sonuçları. Doğrulama; SQL parametreleri ve XSS çıktı kodlamasının yerine geçmez. Kaynak: S21.
 
@@ -169,7 +172,7 @@ Her bölümdeki uygulama ve testler videodaki kısa önerinin teknik uyarlaması
 
 **Doğrulama:** Oturumsuz, standart kullanıcı, yetkisi kaldırılmış kullanıcı ve yöneticiyle aynı işlem denenmeli. Standart kullanıcı doğrudan URL/API çağrısıyla yönetim işlemi yapamamalı; doğru yetkiyle işlem çalışmalı.
 
-**Kanıt:** Rol–işlem matrisi, middleware/policy konumları ve regresyon testi. Videonun son bölümündeki “sunucuda rol kontrolü” düzeltmesi bu maddeye karşılık gelir. Kaynak: S19.
+**Kanıt:** Rol–işlem matrisi, middleware/policy konumları ve regresyon testi. Kaynak: S19.
 
 ### SEC-10 — Parametreli SQL sorguları
 
@@ -193,7 +196,7 @@ Her bölümdeki uygulama ve testler videodaki kısa önerinin teknik uyarlaması
 
 **Doğrulama:** Test ortamında küçük kontrollü istek grubuyla limit ve geri açılma davranışını gözle. Sınır aşıldığında uygun hata/429 üretildiğini; normal kullanımın çalıştığını göster.
 
-**Kanıt:** Uç nokta bazında limit, pencere, gerekçe ve test sonucu. Videodaki saniyede 5 istek tüm sistemler için sabit politika değildir. Kaynak: S24.
+**Kanıt:** Uç nokta bazında limit, pencere, gerekçe ve test sonucu. Değerleri kötüye kullanım riski, hizmet kapasitesi ve normal trafik ihtiyacına göre belirle; sabit bir saniyelik istek sayısı evrensel politika değildir. Kaynak: S24.
 
 ### SEC-13 — CORS politikasını sınırlandırma
 
@@ -233,7 +236,7 @@ Her bölümdeki uygulama ve testler videodaki kısa önerinin teknik uyarlaması
 
 **Doğrulama:** Süresi dolan, tekrar kullanılan, değiştirilmiş veya başka kullanıcıya ait token reddedilmeli. Token'ın başarıyla kullanılmasından sonra ikinci kullanım engellenmeli; günlüklerde token kalmamalı.
 
-**Kanıt:** Yaşam süresi gerekçesi ve olumsuz testler. Videodaki 15 dakika örnektir; süreyi ürünün riskine göre seç. Kaynak: S17.
+**Kanıt:** Yaşam süresi gerekçesi ve olumsuz testler. Süreyi ürünün riski ve hesap kurtarma gereksinimlerine göre seç. Kaynak: S17.
 
 ### SEC-18 — Dosya yükleme
 
@@ -241,7 +244,7 @@ Her bölümdeki uygulama ve testler videodaki kısa önerinin teknik uyarlaması
 
 **Doğrulama:** Sahte uzantı/MIME, aşırı büyük dosya, yol taşıyan ad ve başka kullanıcıya ait indirme isteği reddedilmeli. Geçerli dosya doğru kullanıcıya açılmalı.
 
-**Kanıt:** Dosya politikası, depolama/indirme yolu ve testler. Videodaki 10 MB genel zorunluluk değildir; animasyonda tür ve boyut yanında içerik de denetlenir. Kaynak: S07.
+**Kanıt:** Dosya politikası, depolama/indirme yolu ve testler. Sınırları desteklenen biçimlere, kaynak bütçesine ve iş ihtiyacına göre belirle; tür ve boyut kontrolü içerik incelemesinin yerini tutmaz. Kaynak: S07.
 
 ### SEC-19 — Fiyat, ödeme ve webhook
 
@@ -267,7 +270,7 @@ Webhook'ta sağlayıcının resmi imza yöntemini uygula. Örneğin Stripe imzay
 
 **Doğrulama:** Lockfile güncellenmeli, yeniden tarama ve ilgili regresyon/build testleri çalışmalı. Tarama yapılamadıysa “açık yok” yazılmaz.
 
-**Kanıt:** Araç sürümü, tarih, tarama kapsamı ve kalan bulgular. Videodaki image-lib gibi paketler ve sürümler temsili animasyondur; gerçek güvenlik duyurusu değildir. Kaynak: S26.
+**Kanıt:** Araç sürümü, tarih, tarama kapsamı ve kalan bulgular. İncelemede gerçek paket kimliklerini ve bunlara ait güvenlik duyurularını kullan. Kaynak: S26.
 
 ### SEC-22 — Kullanılmayan bağımlılıkları kaldırma
 
@@ -275,7 +278,7 @@ Webhook'ta sağlayıcının resmi imza yöntemini uygula. Örneğin Stripe imzay
 
 **Doğrulama:** Temiz kurulum, build, ilgili ekran/özellik ve testler çalışmalı. Geliştirme paketi kaldırılırken CI veya derleme zinciri bozulmamalı.
 
-**Kanıt:** Kaldırma gerekçesi, diff ve yeniden çalışma sonuçları. Video da kaldırma sonrası uygulamanın derlenip çalıştığını gösterir. Kaynak: Video 00:35,7–00:37,2; bağımlılık yönetimi için S26.
+**Kanıt:** Kaldırma gerekçesi, diff ve yeniden çalışma sonuçları. Kaynak: S26.
 
 ### SEC-23 — Açığa çıkan dosyalar
 
@@ -283,7 +286,7 @@ Webhook'ta sağlayıcının resmi imza yöntemini uygula. Örneğin Stripe imzay
 
 **Doğrulama:** Kapsamdaki test ortamında bilinen hassas yollar içeriği döndürmemeli. SPA'nın bütün yollara 200 index.html vermesini sır sızıntısı veya güvenlik başarısı olarak otomatik yorumlama; yanıt gövdesini ve gerçek artifact'i değerlendir.
 
-**Kanıt:** Paket listesi, document root ve yetkili kapsamda yanıt testi. Kaynak: Video 00:37,3–00:38,6; sır saklama için S23.
+**Kanıt:** Paket listesi, document root ve yetkili kapsamda yanıt testi. Kaynak: S23.
 
 ### SEC-24 — Git geçmişinde sır taraması
 
@@ -313,9 +316,9 @@ Webhook'ta sağlayıcının resmi imza yöntemini uygula. Örneğin Stripe imzay
 
 **Yapılacak:** Her önemli düzeltmeden sonra ilgili olumsuz test ve normal kullanım testi çalıştır. Değişen kodla önceki bulgunun yeniden üretilemediğini göster. Raporu kontrol kimliği, etki, konum, düzeltme, test ve kalan işlerle tamamla.
 
-**Doğrulama:** Çalıştırılmayan test NOT_RUN, erişim engeli BLOCKED, gerçek başarısızlık FAIL olarak görünmeli. Eski sürüm kanıtını yeni değişiklik için otomatik geçerli sayma.
+**Doğrulama:** Çalıştırılmayan test, ilgili test alanında NOT_RUN; erişim engeli BLOCKED; gerçek başarısızlık FAIL olarak kaydedilmeli. Eski sürüm kanıtını yeni değişiklik için otomatik geçerli sayma.
 
-**Kanıt:** Son sürüm/commit, test tarihi ve sonuç. Videonun sonunda bir webhook bulgusu hâlâ açıktır; o örnek tam başarılı yayın raporu değildir. Kalan sorunu gizlememek bu standardın da zorunlu parçasıdır. Kaynak: Video 00:43,9–00:46,2; doğrulama çerçevesi için S16.
+**Kanıt:** Son sürüm/commit, test tarihi ve sonuç. Çözülmemiş bulgular son inceleme kararında görünür kalmalıdır. Kaynak: S16.
 
 ## 5. Proje türüne göre uyarlama
 
@@ -327,7 +330,7 @@ Webhook'ta sağlayıcının resmi imza yöntemini uygula. Örneğin Stripe imzay
 | Statik site | Yayın dosyaları, üçüncü taraf scriptler, HTTPS, başlıklar, build sırları, varsa form servisi | Yerel backend yok diye harici form/ödeme/analytics entegrasyonlarını yok sayma. |
 | Yerel ağ sistemi | Rol/veri izolasyonu, TLS dağıtımı, dosya paylaşımı, log ve yönetim uçları | “LAN içinde” ifadesi kimlik veya yetki kontrolünün yerine geçmez. İlgili ana profili seç, LAN ayrıntılarını kapsam kaydına ekle. |
 
-Bu tablo uygulama tasarımımızdır. Sadece kullanılan özellikler değerlendirilerek kapsam dışı kararı verilir. Var olan projeyi sırf bu standardı uygulamak için başka framework'e taşımak gerekmez.
+Kapsam dışı kararı, projenin incelenmiş özelliklerine göre verilir. Var olan projeyi sırf bu standardı uygulamak için başka framework'e taşımak gerekmez.
 
 ## 6. Kayıtlar ve yayın kararı
 
@@ -339,7 +342,7 @@ Bu tablo uygulama tasarımımızdır. Sadece kullanılan özellikler değerlendi
 | PASS | Uygulama ve gerekli testler için güncel kanıt var | Diğer kontroller de değerlendirilir |
 | NOT_APPLICABLE | Özellik/kapsam nedeniyle uygulanmıyor; gerekçe ve kanıt var | İnceleme kaydıyla kabul edilir |
 
-PASS kaydı; gerekçe, somut kanıt referansı, başarılı test, saat dilimli kontrol tarihi ve inceleyen bilgisi taşır. NOT_APPLICABLE kaydı da gerekçe ve kanıt ister. Başarısız testi kapsam dışı etiketiyle gizleme.
+Tamamlanmış PASS veya NOT_APPLICABLE kaydı; gerekçe, somut kanıt referansı, saat dilimli kontrol tarihi ve inceleyen bilgisi taşır. PASS için ayrıca başarılı test gerekir. Başarısız testi kapsam dışı etiketiyle gizleme.
 
 Kanıt kaydında test ortamını ve commit/build kimliğini belirt. Bir dosya yolu yazılması, aracın dosyanın içeriğini doğruladığı anlamına gelmez. Yardımcı validator kayıt yapısını denetler; testleri çalıştırmaz, uygulamayı taramaz, dış kanıtın gerçekliğini ispatlamaz.
 
@@ -349,7 +352,7 @@ Her raporda şu sonuçlardan biri açıkça yazılır: **hazır değil**, **kay�
 
 ## 7. Repo araçlarını kullanma
 
-Gerekli çalışma ortamı: Python 3.10 veya üzeri. Üç yardımcı Python dosyası birlikte bulunmalıdır; ek Python paketi gerekmez.
+Gerekli çalışma ortamı: Python 3.10 veya üzeri. Üç yardımcı Python dosyası birlikte bulunmalıdır; ek Python paketi gerekmez. Komutları repo kökünden çalıştır. [Kurulum ve entegrasyon](INSTALLATION.md) iş akışını, [doğrulama kaydı](VERIFICATION.md) ise bu kit üzerinde yapılan kontrolleri açıklar.
 
 ### 7.1 Yeni proje güvenlik kaydı
 
@@ -390,25 +393,25 @@ gitleaks git --redact --log-opts="--all" --report-format=json --report-path="/oz
 gitleaks dir --redact --report-format=json --report-path="/ozel-raporlar/worktree-secrets-redacted.json" "/mevcut/proje"
 ~~~
 
-Önce rapor klasörünü kendi ortamında oluştur. Maskeleme olsa bile bulgu raporlarını public repoya koyma. --all yalnızca yerelde mevcut Git referanslarını kapsar; indirilmemiş veya silinmiş geçmişi sihirli biçimde getirmez. Bu komutlar bu rehber hazırlanırken gerçek projeler üzerinde çalıştırılmamıştır. Kaynak: S15.
+Önce rapor klasörünü kendi ortamında oluştur. Maskeleme olsa bile bulgu raporlarını public repoya koyma. --all yalnızca yerelde mevcut Git referanslarını kapsar; indirilmemiş veya silinmiş geçmişi sihirli biçimde getirmez. Bu komutlar entegrasyon örnekleridir; belirli bir projede tarama çalıştırıldığına dair kanıt sayılmaz. Kaynak: S15.
 
 ### 7.4 Projeye talimat ekleme
 
-Mevcut proje talimatlarını koruyarak templates/AGENTS-security-snippet.md içeriğini uygun bölüme birleştir. Rehberin proje içindeki yolunu gerçek konumuna göre düzelt. Claude için hazırlanmış talimat örneği templates/CLAUDE-security-snippet.md içindedir.
+Mevcut proje talimatlarını koruyarak [AGENTS talimat örneğini](../templates/AGENTS-security-snippet.md) uygun bölüme birleştir. Rehberin proje içindeki yolunu gerçek konumuna göre düzelt. CLAUDE.md kullanan projeler için [eşdeğer talimat örneği](../templates/CLAUDE-security-snippet.md) kullanılabilir.
 
-Hedef proje CI örnekleri .yml.example uzantısıyla pasiftir. actions/checkout v7.0.1 için tam commit SHA'sı [resmi kaynaktan](https://github.com/actions/checkout/commit/3d3c42e5aac5ba805825da76410c181273ba90b1) doğrulanarak sabitlenmiştir. Hedef projeye kopyalarken yolları, runner uyumluluğunu ve yayın işinin bağımlılığını kontrol et. Bu kitin kendi yardımcı testleri için .github/workflows/tooling-tests.yml hazırdır; dosyanın hazır olması GitHub üzerinde koştuğu anlamına gelmez. Zorunlu branch koruması ayrıca kurulmalıdır.
+Hedef proje CI örnekleri .yml.example uzantısıyla pasiftir. actions/checkout v7.0.1 için tam commit SHA'sı [resmi kaynaktan](https://github.com/actions/checkout/commit/3d3c42e5aac5ba805825da76410c181273ba90b1) doğrulanarak sabitlenmiştir. Hedef projeye kopyalarken yolları, runner uyumluluğunu ve yayın işinin bağımlılığını kontrol et. Kitin yardımcı araç testleri .github/workflows/tooling-tests.yml dosyasında tanımlıdır; sonuç için gerçek workflow çalışmasını incele. Zorunlu branch koruması ayrıca kurulmalıdır.
 
 ## 8. Ajanlara verilecek ana talimat
 
 Aşağıdaki metni erişim verdiğin gerçek projede kullan. Rehber ve araç dosyalarının konumunu belirt:
 
-> Ayaz10 Proje Güvenliği Standardını bu projeye uygula. Önce proje talimatlarını, mevcut değişiklikleri, mimariyi ve test ortamını incele. SEC-01–SEC-27 kontrollerinin her birini gerçek kod ve çalışma davranışı üzerinden değerlendir. Uygulanmayan özellikleri gerekçe ve kanıtla belirt. Bulguları etkisine göre sırala, kapsam içindeki düzeltmeleri yap, olumsuz senaryoları ve normal kullanım akışlarını test et. Her kontrolün durumunu gerekçe, dosya/sürüm, test, tarih ve kanıtla kaydet. Çalıştırılmayan veya erişilemeyen testi geçmiş sayma. Gerçek sırları çıktıya yazma. Mevcut uygulama yapısını koru; erişim veya canlı işlem yetkisi gerektiren somut bir engel varsa tamamlayabildiğin işleri bitirip engeli açıkça belirt. Sonuçta değişiklikleri, testleri, açık maddeleri ve yayın incelemesi durumunu raporla.
+> Master Project Guard güvenlik standardını bu projeye uygula. Önce proje talimatlarını, mevcut değişiklikleri, mimariyi ve test ortamını incele. SEC-01–SEC-27 kontrollerinin her birini gerçek kod ve çalışma davranışı üzerinden değerlendir. Uygulanmayan özellikleri gerekçe ve kanıtla belirt. Bulguları etkisine göre sırala, kapsam içindeki düzeltmeleri yap, olumsuz senaryoları ve normal kullanım akışlarını test et. Her kontrolün durumunu gerekçe, dosya/sürüm, test, tarih ve kanıtla kaydet. Çalıştırılmayan veya erişilemeyen testi geçmiş sayma. Gerçek sırları çıktıya yazma. Mevcut uygulama yapısını koru; erişim veya canlı işlem yetkisi gerektiren somut bir engel varsa tamamlayabildiğin işleri bitirip engeli açıkça belirt. Sonuçta değişiklikleri, testleri, açık maddeleri ve yayın incelemesi durumunu raporla.
 
-Ayrı iş akışları için [PROMPTLAR.md](prompts.md) kullanılabilir.
+Ayrı iş akışları için [WORKFLOWS.md](../prompts/WORKFLOWS.md) kullanılabilir. Taşınabilir skill'in giriş dosyası [skills/master-project-guard/SKILL.md](../skills/master-project-guard/SKILL.md) konumundadır.
 
-## 9. Videonun dışındaki tamamlayıcı işler
+## 9. Tamamlayıcı inceleme alanları
 
-Aşağıdakiler **videoda ayrı madde olarak geçmez**. Proje özelliklerine göre ikinci aşamada değerlendirilir; 27 maddelik kayda sessizce eklenmiş yeni kaynak iddiası oluşturmaz:
+Aşağıdaki alanlar projenin gereksinimlerine göre değerlendirilir. Temel kapsamı genişletirler; ayrı kapsam ve kanıt gerektirirler. Dahil edilen komut satırı araçları bu alanları otomatik denetlemez:
 
 - Yedekten geri dönme testi, geri alma planı ve veri kurtarma sorumluluğu.
 - Sunucunun kullanıcı adına dış URL çağırdığı sistemlerde SSRF ve ağ çıkış kısıtları.
@@ -417,7 +420,7 @@ Aşağıdakiler **videoda ayrı madde olarak geçmez**. Proje özelliklerine gö
 - Mobil uygulamalarda cihaz depolaması, platform izinleri ve mağaza öncesi kontroller.
 - Gizlilik, veri saklama, aydınlatma ve sözleşme yükümlülüklerinin ayrıca uzman incelemesi.
 
-Güvenlik rehberi hukuki uygunluk belgesi veya uygulama mağazası onayı yerine geçmez. Bu dosyada somut hukuki uygunluk incelemesi yapılmamıştır.
+Bu teknik standart hukuki uygunluk kararı veya uygulama mağazası onayı sağlamaz.
 
 ## Kaynaklar
 
@@ -425,7 +428,6 @@ Kaynak kontrol tarihi: 1 Aralık 2026. İlkeler özetlenmiş ve proje testlerine
 
 | Kod | Birincil kaynak | İlgili alan |
 |---|---|---|
-| Video | Kullanıcı eki CLAUDE-1.mp4; [görsel döküm](video-observations.md) | 27 başlık, sıra ve zamanlar |
 | S01 | [OWASP Password Storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) | Parola hash'i |
 | S02 | [OWASP CORS Security](https://cheatsheetseries.owasp.org/cheatsheets/CORS_Security_Cheat_Sheet.html) | Origin ve CORS sınırları |
 | S03 | [OWASP Session Management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html) | Çerez ve oturum |

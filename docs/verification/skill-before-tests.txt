@@ -13,7 +13,7 @@ test_unknown_user_cannot_read_notes (test_service.ServiceTests.test_unknown_user
 FAIL: test_other_users_notes_are_not_found (test_service.ServiceTests.test_other_users_notes_are_not_found) (user='alice', note='b-1')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/workspace/scratch/311fb3b26584/validation-project/test_service.py", line 18, in test_other_users_notes_are_not_found
+  File "<validation-project>/test_service.py", line 18, in test_other_users_notes_are_not_found
     with self.assertRaisesRegex(LookupError, '^not found$'):
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: LookupError not raised
@@ -22,7 +22,7 @@ AssertionError: LookupError not raised
 FAIL: test_other_users_notes_are_not_found (test_service.ServiceTests.test_other_users_notes_are_not_found) (user='bob', note='a-1')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/workspace/scratch/311fb3b26584/validation-project/test_service.py", line 18, in test_other_users_notes_are_not_found
+  File "<validation-project>/test_service.py", line 18, in test_other_users_notes_are_not_found
     with self.assertRaisesRegex(LookupError, '^not found$'):
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: LookupError not raised
@@ -31,7 +31,7 @@ AssertionError: LookupError not raised
 FAIL: test_unknown_user_cannot_read_notes (test_service.ServiceTests.test_unknown_user_cannot_read_notes) (note='a-1')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/workspace/scratch/311fb3b26584/validation-project/test_service.py", line 24, in test_unknown_user_cannot_read_notes
+  File "<validation-project>/test_service.py", line 24, in test_unknown_user_cannot_read_notes
     with self.assertRaisesRegex(LookupError, '^not found$'):
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: LookupError not raised
@@ -40,7 +40,7 @@ AssertionError: LookupError not raised
 FAIL: test_unknown_user_cannot_read_notes (test_service.ServiceTests.test_unknown_user_cannot_read_notes) (note='b-1')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/workspace/scratch/311fb3b26584/validation-project/test_service.py", line 24, in test_unknown_user_cannot_read_notes
+  File "<validation-project>/test_service.py", line 24, in test_unknown_user_cannot_read_notes
     with self.assertRaisesRegex(LookupError, '^not found$'):
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: LookupError not raised

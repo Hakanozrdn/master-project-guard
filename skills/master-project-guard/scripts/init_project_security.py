@@ -48,7 +48,9 @@ verisini rapora koymayın.
 ## Kanıt ve yayın kararı
 
 Karar kaydı `.security/controls.json` içindedir. `PASS`, gerçek doğrulama kanıtı;
-`NOT_APPLICABLE`, gerekçeli kapsam kararı gerektirir. Diğer durumlar yayını engeller.
+`NOT_APPLICABLE`, gerekçeli kapsam kararı gerektirir. Diğer durumlar yayın hazırlığı
+incelemesinin tamamlanmasını engeller. Otomatik dağıtım engeli için CI kontrolü ve
+dağıtım bağımlılığı ayrıca yapılandırılmalıdır.
 Test komutları bu kayıtlardan otomatik çalıştırılmaz.
 
 {DISCLAIMER}

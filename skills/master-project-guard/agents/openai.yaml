@@ -1,0 +1,14 @@
+interface:
+  display_name: Master Project Guard
+  short_description: Review 27 security controls with test evidence
+  default_prompt: Use $master-project-guard to review this project, implement scoped
+    security fixes, and report test evidence.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

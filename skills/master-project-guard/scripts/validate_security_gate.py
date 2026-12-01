@@ -51,7 +51,7 @@ def main() -> int:
         for error in errors:
             print(f"Biçim hatası: {error}")
         for blocker in blockers:
-            print(f"Yayın engeli: {blocker}")
+            print(f"Yayın incelemesinde açık kontrol: {blocker}")
         print(DISCLAIMER)
     return exit_code
 

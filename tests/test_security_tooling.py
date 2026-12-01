@@ -18,7 +18,7 @@ import security_model as model  # noqa: E402
 
 class SecurityToolingTests(unittest.TestCase):
     def setUp(self) -> None:
-        self.temp = tempfile.TemporaryDirectory(prefix="ayaz10-tooling-")
+        self.temp = tempfile.TemporaryDirectory(prefix="master-project-guard-")
         self.root = Path(self.temp.name).resolve()
         self.project = self.root / "project"
         self.project.mkdir()

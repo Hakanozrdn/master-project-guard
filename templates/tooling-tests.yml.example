@@ -1,7 +1,8 @@
-# checkout v7.0.1 SHA resmi sürüm/commit sayfasından 2026-12-01 tarihinde doğrulandı.
+# Master Project Guard: tooling-test workflow template.
+# The checkout v7.0.1 SHA was verified against its official source on 2026-12-01.
 # https://github.com/actions/checkout/commit/3d3c42e5aac5ba805825da76410c181273ba90b1
-# Sonra .github/workflows/tooling-tests.yml konumuna kopyalayın.
-# Bu testler yalnızca yardımcı araçların davranışını sınar; uygulama güvenlik testi değildir.
+# Copy to .github/workflows/tooling-tests.yml when adopting this workflow.
+# Tests cover the toolkit helpers, not the security of an application.
 name: Tooling tests
 on:
   pull_request:
